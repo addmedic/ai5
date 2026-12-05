@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>최신 과학 논문 해설</title>
+<title>커피 메뉴와 최신 과학 논문</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
   :root {
@@ -180,28 +180,164 @@
     section.topic { padding: 24px; }
     .stats { grid-template-columns: 1fr; }
   }
+
+  .hero-img {
+    background: linear-gradient(135deg, rgba(30,58,138,.88), rgba(13,148,136,.82)), url("images/roasted-beans.jpg") center/cover;
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin-top: 8px;
+  }
+  .menu-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px;
+  }
+  .menu-card .ic {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: grid; place-items: center; color: #fff; font-size: 18px;
+    margin-bottom: 12px;
+  }
+  .menu-card h3 { margin: 0 0 6px; font-size: 18px; }
+  .menu-card .en { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .menu-card p { margin: 0 0 8px; font-size: 15px; }
+  .menu-card .ratio { font-size: 13px; color: var(--accent); font-weight: 600; }
+  .photo {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .photo img { display: block; width: 100%; height: 260px; object-fit: cover; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
+  .meter-row { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; margin-bottom: 10px; font-size: 14.5px; }
+  .meter { background: #e2e8f0; border-radius: 999px; height: 10px; overflow: hidden; }
+  .meter span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent-2), var(--accent)); border-radius: 999px; }
+  .flavor-table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin-top: 12px; }
+  .flavor-table th, .flavor-table td { border-bottom: 1px solid var(--line); padding: 10px 8px; text-align: left; vertical-align: top; }
+  .flavor-table th { background: #f1f5f9; font-weight: 700; }
+  .credit-list li { margin-bottom: 10px; font-size: 14px; }
+  .credit-list a { color: var(--accent); word-break: break-all; }
+  .sec-title { font-size: 28px; margin: 8px 0 18px; display: flex; align-items: center; gap: 12px; }
+  .sec-title i { color: var(--accent); }
+  .tag-lic { display: inline-block; font-size: 12px; background: #e0f2fe; color: #0c4a6e; padding: 2px 8px; border-radius: 999px; margin-left: 6px; }
+  @media (max-width: 820px) { .split { grid-template-columns: 1fr; } .photo img { height: 200px; } }
 </style>
 </head>
 <body>
 
-<header class="site">
+<header class="site hero-img" id="home">
   <div class="wrap">
-    <span class="tag"><i class="fa-solid fa-flask"></i> 2026년 12월 기준</span>
-    <h1>최신 과학 논문, 쉽게 읽기</h1>
-    <p>2026년에 Nature에 실린 연구 가운데 세 편을 골라, 무엇을 밝혀냈는지와 왜 중요한지를 쉬운 말로 정리했습니다. 설명은 모두 원문 논문과 보도자료를 바탕으로 했습니다.</p>
+    <span class="tag"><i class="fa-solid fa-mug-saucer"></i> 커피 메뉴 &amp; 과학 이야기</span>
+    <h1>한 잔의 커피, 그리고 최신 과학</h1>
+    <p>커피 종류별 특징과 맛을 고르는 방법을 소개하고, 2026년 Nature에 실린 최신 연구도 함께 정리했습니다.</p>
   </div>
 </header>
 
 <nav class="toc">
   <ul class="wrap">
+    <li><a href="#home"><i class="fa-solid fa-house"></i>홈</a></li>
+    <li><a href="#menu"><i class="fa-solid fa-mug-hot"></i>커피 종류</a></li>
+    <li><a href="#flavor"><i class="fa-solid fa-seedling"></i>맛 특징</a></li>
+    <li><a href="#science"><i class="fa-solid fa-flask"></i>과학 논문</a></li>
     <li><a href="#denisovan"><i class="fa-solid fa-dna"></i>데니소바인 화석</a></li>
     <li><a href="#cyclone"><i class="fa-solid fa-hurricane"></i>AI 태풍 예보</a></li>
     <li><a href="#glossary"><i class="fa-solid fa-book-open"></i>용어 설명</a></li>
-    <li><a href="#refs"><i class="fa-solid fa-file-lines"></i>참고 논문</a></li>
+    <li><a href="#credits"><i class="fa-solid fa-image"></i>이미지 출처</a></li>
   </ul>
 </nav>
 
 <main class="wrap">
+
+  <!-- 커피 메뉴 -->
+  <section class="topic" id="menu">
+    <h2 class="sec-title"><i class="fa-solid fa-mug-hot"></i>커피 종류</h2>
+    <p class="field">각 메뉴의 재료 비율과 특징을 정리했습니다. 비율은 일반적인 기준이며 카페마다 다를 수 있습니다.</p>
+    <div class="split" style="margin-bottom:24px;">
+      <div class="photo"><img src="images/espresso.jpg" alt="에스프레소 잔과 추출된 커피"></div>
+      <div>
+        <h3><i class="fa-solid fa-circle-info"></i>에스프레소가 기본입니다</h3>
+        <p>에스프레소는 곱게 분쇄한 원두에 약 9기압 정도의 높은 압력으로 뜨거운 물을 짧게 통과시켜 뽑습니다. 이 진한 추출액이 대부분의 커피 음료의 바탕이 됩니다. 표면의 황갈색 거품을 크레마라고 합니다.</p>
+      </div>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="ic c-blue"><i class="fa-solid fa-mug-saucer"></i></div>
+        <h3>에스프레소</h3><div class="en">Espresso</div>
+        <p>진하고 쌉쌀하며 바디감이 강합니다. 초콜릿이나 캐러멜 같은 향이 느껴집니다.</p>
+        <div class="ratio">원두 약 18~20g, 추출량 약 30ml</div>
+      </div>
+      <div class="menu-card">
+        <div class="ic c-teal"><i class="fa-solid fa-glass-water"></i></div>
+        <h3>아메리카노</h3><div class="en">Americano</div>
+        <p>에스프레소에 따뜻한 물을 더한 음료입니다. 깔끔하고 가벼워 커피 본연의 산미와 쓴맛을 느끼기 좋습니다.</p>
+        <div class="ratio">에스프레소 1샷 + 물 약 150~180ml</div>
+      </div>
+      <div class="menu-card">
+        <div class="ic c-violet"><i class="fa-solid fa-mug-hot"></i></div>
+        <h3>카페라떼</h3><div class="en">Caffè Latte</div>
+        <p>스팀으로 데운 우유를 많이 넣어 부드럽고 고소합니다. 커피 맛이 순해서 처음 드시는 분에게 좋습니다.</p>
+        <div class="ratio">에스프레소 1샷 + 우유 약 200ml</div>
+      </div>
+      <div class="menu-card">
+        <div class="ic c-blue"><i class="fa-solid fa-cloud"></i></div>
+        <h3>카푸치노</h3><div class="en">Cappuccino</div>
+        <p>에스프레소, 우유, 우유 거품을 비슷한 양으로 섞습니다. 두툼한 거품의 식감과 진한 커피향이 함께 납니다.</p>
+        <div class="ratio">에스프레소 1샷 : 우유 : 거품 약 1 : 1 : 1</div>
+      </div>
+      <div class="menu-card">
+        <div class="ic c-teal"><i class="fa-solid fa-snowflake"></i></div>
+        <h3>콜드브루</h3><div class="en">Cold Brew</div>
+        <p>찬물에 원두를 12~24시간 우려낸 커피입니다. 열을 쓰지 않아 쓴맛과 산미가 낮고 단맛이 도드라집니다.</p>
+        <div class="ratio">굵게 간 원두를 찬물에 장시간 침출</div>
+      </div>
+      <div class="menu-card">
+        <div class="ic c-violet"><i class="fa-solid fa-feather"></i></div>
+        <h3>플랫화이트</h3><div class="en">Flat White</div>
+        <p>에스프레소 2샷에 벨벳처럼 고운 질감의 우유를 얇게 더합니다. 커피 맛이 진하면서도 우유가 부드럽습니다.</p>
+        <div class="ratio">에스프레소 2샷 + 우유 약 150ml</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 맛 특징 -->
+  <section class="topic" id="flavor">
+    <h2 class="sec-title"><i class="fa-solid fa-seedling"></i>커피 맛의 특징</h2>
+    <p class="field">맛은 원두가 자란 지역, 가공 방식, 로스팅 정도에 따라 달라집니다. 아래 막대는 맛의 경향을 상대적으로 비교한 설명용 그림입니다.</p>
+
+    <div class="split">
+      <div>
+        <h3><i class="fa-solid fa-sliders"></i>맛을 이루는 네 가지 요소</h3>
+        <div class="meter-row"><span>산미</span><div class="meter"><span style="width:80%"></span></div></div>
+        <div class="meter-row"><span>단맛</span><div class="meter"><span style="width:60%"></span></div></div>
+        <div class="meter-row"><span>쓴맛</span><div class="meter"><span style="width:45%"></span></div></div>
+        <div class="meter-row"><span>바디감</span><div class="meter"><span style="width:55%"></span></div></div>
+        <p class="note">산미는 과일처럼 밝고 상큼한 느낌, 바디감은 입안에서 느끼는 무게감을 뜻합니다.</p>
+      </div>
+      <div class="photo"><img src="images/bean-macro.jpg" alt="커피 원두 확대 사진"></div>
+    </div>
+
+    <h3><i class="fa-solid fa-fire"></i>로스팅 정도에 따른 차이</h3>
+    <table class="flavor-table">
+      <tr><th>구분</th><th>특징</th><th>잘 맞는 메뉴</th></tr>
+      <tr><td>라이트 로스트</td><td>산미가 살아 있고 과일이나 꽃 향이 잘 느껴집니다. 원두 본연의 맛이 강합니다.</td><td>핸드드립, 필터커피</td></tr>
+      <tr><td>미디엄 로스트</td><td>산미와 단맛, 쓴맛이 가장 균형 있게 어우러집니다.</td><td>아메리카노, 드립</td></tr>
+      <tr><td>다크 로스트</td><td>쓴맛과 고소함, 탄 향이 강하고 바디감이 무겁습니다.</td><td>에스프레소, 라떼</td></tr>
+    </table>
+
+    <h3><i class="fa-solid fa-earth-africa"></i>원산지별 맛의 경향</h3>
+    <table class="flavor-table">
+      <tr><th>산지</th><th>대표 향미</th><th>특징</th></tr>
+      <tr><td>에티오피아</td><td>블루베리, 자스민, 과일</td><td>밝은 산미와 화사한 향이 특징입니다.</td></tr>
+      <tr><td>콜롬비아</td><td>캐러멜, 견과류, 사과</td><td>단맛과 산미, 쓴맛이 고르게 어우러집니다.</td></tr>
+      <tr><td>브라질</td><td>초콜릿, 견과류, 고소함</td><td>산미가 낮고 묵직한 바디감과 고소함이 특징입니다.</td></tr>
+    </table>
+  </section>
+
+  <!-- 과학 논문 -->
+  <div id="science" class="sec-title" style="margin-top:12px;"><i class="fa-solid fa-flask"></i>최신 과학 논문</div>
 
   <!-- 주제 1 -->
   <section class="topic" id="denisovan">
@@ -377,6 +513,17 @@
       <li>Ancient proteins identify various Denisovan remains from Southwest China. <em>Nature</em> (2026). DOI: 10.1038/s41586-026-10976-9 &mdash; <a href="https://doi.org/10.1038/s41586-026-10976-9" target="_blank" rel="noopener">https://doi.org/10.1038/s41586-026-10976-9</a></li>
       <li>Operational tropical cyclone forecasting with AI. <em>Nature</em> (2026). DOI: 10.1038/s41586-026-10953-2 &mdash; <a href="https://doi.org/10.1038/s41586-026-10953-2" target="_blank" rel="noopener">https://doi.org/10.1038/s41586-026-10953-2</a></li>
     </ol>
+  </section>
+
+  <section class="refs" id="credits">
+    <h2><i class="fa-solid fa-image" style="color:#2563eb;margin-right:8px;"></i>이미지 출처</h2>
+    <ul class="credit-list">
+      <li>Roasted coffee beans.jpg (Wikimedia Commons) <span class="tag-lic">Public domain</span> &mdash; <a href="https://commons.wikimedia.org/wiki/File:Roasted_coffee_beans.jpg" target="_blank" rel="noopener">https://commons.wikimedia.org/wiki/File:Roasted_coffee_beans.jpg</a></li>
+      <li>Coffee Beans macro 1.jpg (Wikimedia Commons) <span class="tag-lic">CC BY 3.0</span> &mdash; <a href="https://commons.wikimedia.org/wiki/File:Coffee_Beans_macro_1.jpg" target="_blank" rel="noopener">https://commons.wikimedia.org/wiki/File:Coffee_Beans_macro_1.jpg</a></li>
+      <li>Espresso Coffee 01.jpg (Wikimedia Commons) <span class="tag-lic">CC0</span> &mdash; <a href="https://commons.wikimedia.org/wiki/File:Espresso_Coffee_01.jpg" target="_blank" rel="noopener">https://commons.wikimedia.org/wiki/File:Espresso_Coffee_01.jpg</a></li>
+      <li>Cup of espresso 02.jpg (Wikimedia Commons) <span class="tag-lic">CC BY-SA 4.0</span> &mdash; <a href="https://commons.wikimedia.org/wiki/File:Cup_of_espresso_02.jpg" target="_blank" rel="noopener">https://commons.wikimedia.org/wiki/File:Cup_of_espresso_02.jpg</a></li>
+    </ul>
+    <p class="note">CC BY, CC BY-SA 라이선스 이미지는 저작자 표기가 필요합니다. 원본 파일 페이지에서 저작자 정보를 확인해 주세요.</p>
   </section>
 
 </main>
